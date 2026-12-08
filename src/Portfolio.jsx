@@ -86,6 +86,56 @@ function ProjectGlyph({ kind }) {
 }
 
 function FigureArt({ kind }) {
+  if (kind === 'nerv-v') return (
+    <svg className="case-figure-svg" viewBox="0 0 920 440" role="img" aria-label="Nerv-V neuromorphic RISC-V SoC datapath diagram">
+      <defs><marker id="flow-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="currentColor" /></marker></defs>
+      <text className="figure-kicker" x="34" y="36">RV32I + 4×4 STATE-STATIONARY TILE + ZERO-SRAM STATE FUSION</text>
+      <rect className="figure-node" x="34" y="72" width="170" height="222" rx="12" />
+      <text className="figure-title" x="56" y="114">RV32I Control</text>
+      <text className="figure-detail" x="56" y="140">Custom-0 ISA</text>
+      <text className="figure-detail" x="56" y="166">32×32b RegFile</text>
+      <text className="figure-detail" x="56" y="192">32-bit DMA Bus</text>
+      <path className="figure-line" d="M204 183h48" markerEnd="url(#flow-arrow)" />
+      <rect className="figure-node figure-node-hot" x="252" y="72" width="356" height="222" rx="12" />
+      <text className="figure-title" x="276" y="110">Nerv-V 4×4 PE Tile (0 DSPs)</text>
+      <text className="figure-detail" x="276" y="136">16-Bank Weight SRAM · 512-bit/cycle</text>
+      <text className="figure-detail" x="276" y="166">Gear 1: 1-bit LIF Spiking</text>
+      <text className="figure-detail" x="276" y="192">Gear 2: 2-bit Ternary Synapses</text>
+      <text className="figure-detail" x="276" y="218">Gear 3: 4-bit INT4 Compute</text>
+      <path className="figure-line" d="M608 183h48" markerEnd="url(#flow-arrow)" />
+      <rect className="figure-node figure-node-final" x="656" y="72" width="230" height="222" rx="12" />
+      <text className="figure-title" x="680" y="114">State Fusion Unit</text>
+      <text className="figure-detail" x="680" y="142">PWL Sigmoid</text>
+      <text className="figure-detail" x="680" y="168">8-bit Requantizer</text>
+      <text className="figure-detail" x="680" y="198">100% SRAM writebacks</text>
+      <text className="figure-detail" x="680" y="218">eliminated (16,384/16,384)</text>
+      <rect x="34" y="324" width="852" height="72" rx="8" className="figure-band" />
+      <text className="figure-band-label" x="56" y="352">SKY130 HD · DRC / LVS CLEAN GDSII</text>
+      <text className="figure-band-value" x="56" y="378">1.01 TOPS/W · 136.5 GOPS/mm² · 0.5938 mm² · 0 bit errors across 10 LLMs/SSMs</text>
+    </svg>
+  )
+  if (kind === 'aurora') return (
+    <svg className="case-figure-svg" viewBox="0 0 920 440" role="img" aria-label="AURORA runtime-adaptive mixed-precision edge NPU diagram">
+      <defs><marker id="flow-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="currentColor" /></marker></defs>
+      <text className="figure-kicker" x="34" y="36">RUNTIME GOVERNOR + 4 MIXED-PRECISION COMPUTE GROUPS</text>
+      <rect className="figure-node" x="34" y="76" width="206" height="218" rx="12" />
+      <text className="figure-title" x="56" y="118">Runtime Governor</text>
+      <text className="figure-detail" x="56" y="146">Dynamic precision</text>
+      <text className="figure-detail" x="56" y="172">Lane allocation</text>
+      <text className="figure-detail" x="56" y="198">Host-assisted adapt</text>
+      <path className="figure-line" d="M240 185h48" markerEnd="url(#flow-arrow)" />
+      {[['Group 0 · INT4', '#6fe2c4'], ['Group 1 · INT8', '#8cb9ad'], ['Group 2 · BF16', '#e4c290'], ['Group 3 · Adaptive', '#f0a36c']].map(([label, color], index) => <g key={label} transform={`translate(288 ${76 + index * 56})`}><rect className="figure-lane" width="320" height="44" rx="8" style={{ stroke: color }} /><circle cx="22" cy="22" r="5" fill={color} /><text className="figure-title" x="42" y="27">{label}</text></g>)}
+      <path className="figure-line" d="M608 185h48" markerEnd="url(#flow-arrow)" />
+      <rect className="figure-node figure-node-final" x="656" y="76" width="230" height="218" rx="12" />
+      <text className="figure-title" x="680" y="118">Edge NPU Output</text>
+      <text className="figure-detail" x="680" y="148">61.5 useful GOPS</text>
+      <text className="figure-detail" x="680" y="176">114,397 images/s</text>
+      <text className="figure-detail" x="680" y="204">4,508 numeric checks</text>
+      <rect x="34" y="324" width="852" height="72" rx="8" className="figure-band" />
+      <text className="figure-band-label" x="56" y="352">SKY130 MAPPED IMPLEMENTATION</text>
+      <text className="figure-band-value" x="56" y="378">1,320,398 mapped cells · 105,842 µm² core · INT4 / INT8 / BF16</text>
+    </svg>
+  )
   if (kind === 'accel') return (
     <svg className="case-figure-svg" viewBox="0 0 920 440" role="img" aria-label="AccelClosure prompt to GDSII flow diagram">
       <defs><marker id="flow-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="currentColor" /></marker><linearGradient id="flow-glow" x1="0" x2="1"><stop stopColor="#6fe2c4" /><stop offset="1" stopColor="#f0a36c" /></linearGradient></defs>
@@ -152,6 +202,8 @@ function ProjectPage({ project }) {
 }
 
 function PhysicalRecordHeading({ project }) {
+  if (project.id === 'nerv-v') return <>SKY130 HD<br /><em>signoff & PPA record.</em></>
+  if (project.id === 'aurora') return <>SKY130 mapped<br /><em>NPU record.</em></>
   if (project.id === 'gemmini') return <>Proposed 16×16<br /><em>MOSA implementation.</em></>
   if (project.id === 'transformer') return <>Cadence synthesis<br /><em>record.</em></>
   if (project.id === 'cnn-tapeout') return <>Post-route<br /><em>closure record.</em></>
