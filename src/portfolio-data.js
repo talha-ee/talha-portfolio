@@ -110,6 +110,9 @@ export const projects = [
     tags: ['Sky130', 'INT4 / INT8 / BF16', 'Runtime Governor', 'Edge NPU', 'Adaptive AI'],
     note: 'Performance metrics (61.5 useful GOPS and 114,397 images/s) are derived from RTL cycle counts at the mapped operating frequency on SKY130. Full RTL, verification suites, and benchmark logs are tracked in the AURORA GitHub repository.',
     links: [{ label: 'AURORA repository', href: 'https://github.com/talha-ee/AURORA' }, { label: 'GitHub profile', href: profile.links.github }],
+    figureImages: [
+      { src: './figures/aurora/01-aurora-architecture.jpg', type: 'ARCHITECTURE', label: 'AURORA · mixed-precision NPU architecture', alt: 'AURORA Adaptive Runtime Architecture for Edge Learning showing Runtime Governor, Safe Configuration Manager, four mixed-precision compute groups, and host-assisted runtime learning', caption: 'AURORA mixed-precision edge NPU architecture: Runtime Governor, Safe Configuration Manager, four INT4/INT8/BF16 compute groups, and host-assisted runtime learning.' },
+    ],
     resultTables: [
       {
         title: 'AURORA architecture & implementation snapshot',
