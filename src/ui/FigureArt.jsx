@@ -2,31 +2,34 @@
 
 export default function FigureArt({ kind }) {
   if (kind === 'nerv-v') return (
-    <svg className="case-figure-svg" viewBox="0 0 920 440" role="img" aria-label="Nerv-V neuromorphic RISC-V SoC datapath diagram">
+    <svg className="case-figure-svg" viewBox="0 0 920 440" role="img" aria-label="Nerv-V 130-nm RISC-V Edge AI and Neuromorphic Coprocessor datapath diagram">
       <defs><marker id="flow-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="currentColor" /></marker></defs>
-      <text className="figure-kicker" x="34" y="36">RV32I + 4×4 STATE-STATIONARY TILE + ZERO-SRAM STATE FUSION</text>
-      <rect className="figure-node" x="34" y="72" width="170" height="222" rx="12" />
-      <text className="figure-title" x="56" y="114">RV32I Control</text>
-      <text className="figure-detail" x="56" y="140">Custom-0 ISA</text>
-      <text className="figure-detail" x="56" y="166">32×32b RegFile</text>
-      <text className="figure-detail" x="56" y="192">32-bit DMA Bus</text>
-      <path className="figure-line" d="M204 183h48" markerEnd="url(#flow-arrow)" />
-      <rect className="figure-node figure-node-hot" x="252" y="72" width="356" height="222" rx="12" />
-      <text className="figure-title" x="276" y="110">Nerv-V 4×4 PE Tile (0 DSPs)</text>
-      <text className="figure-detail" x="276" y="136">16-Bank Weight SRAM · 512-bit/cycle</text>
-      <text className="figure-detail" x="276" y="166">Gear 1: 1-bit LIF Spiking</text>
-      <text className="figure-detail" x="276" y="192">Gear 2: 2-bit Ternary Synapses</text>
-      <text className="figure-detail" x="276" y="218">Gear 3: 4-bit INT4 Compute</text>
-      <path className="figure-line" d="M608 183h48" markerEnd="url(#flow-arrow)" />
-      <rect className="figure-node figure-node-final" x="656" y="72" width="230" height="222" rx="12" />
-      <text className="figure-title" x="680" y="114">State Fusion Unit</text>
-      <text className="figure-detail" x="680" y="142">PWL Sigmoid</text>
-      <text className="figure-detail" x="680" y="168">8-bit Requantizer</text>
-      <text className="figure-detail" x="680" y="198">100% SRAM writebacks</text>
-      <text className="figure-detail" x="680" y="218">eliminated (16,384/16,384)</text>
+      <text className="figure-kicker" x="34" y="36">32-BIT RISC-V + SHARED DUAL-LANE CSA/CLA PE + 5-DOMAIN CLOCK GATING</text>
+      <rect className="figure-node" x="34" y="72" width="184" height="222" rx="12" />
+      <text className="figure-title" x="54" y="110">32-bit RISC-V</text>
+      <text className="figure-detail" x="54" y="138">Coprocessor IF</text>
+      <text className="figure-detail" x="54" y="164">Zero-Word Skip</text>
+      <text className="figure-detail" x="54" y="190">5-Domain Clk Gate</text>
+      <text className="figure-detail" x="54" y="216">Operand Isolation</text>
+      <path className="figure-line" d="M218 183h38" markerEnd="url(#flow-arrow)" />
+      <rect className="figure-node figure-node-hot" x="256" y="72" width="352" height="222" rx="12" />
+      <text className="figure-title" x="278" y="108">Shared Dual-Lane PE Datapath</text>
+      <text className="figure-detail" x="278" y="134">Carry-Save Tree + 8-bit CLA (−11.5% PE area)</text>
+      <text className="figure-detail" x="278" y="164">• 4-bit Dense Integer MAC</text>
+      <text className="figure-detail" x="278" y="190">• Multiplier-Free Recurrent Gating</text>
+      <text className="figure-detail" x="278" y="216">• 2-bit Ternary Sums &amp; 1-bit LIF Spiking</text>
+      <text className="figure-detail" x="278" y="242">• 3.71× higher energy efficiency vs. split PE</text>
+      <path className="figure-line" d="M608 183h44" markerEnd="url(#flow-arrow)" />
+      <rect className="figure-node figure-node-final" x="652" y="72" width="234" height="222" rx="12" />
+      <text className="figure-title" x="674" y="110">State &amp; 16-Way PWL</text>
+      <text className="figure-detail" x="674" y="138">Local 8-bit State</text>
+      <text className="figure-detail" x="674" y="164">16-Way On-Chip PWL</text>
+      <text className="figure-detail" x="674" y="194">0 intermediate weight-</text>
+      <text className="figure-detail" x="674" y="214">SRAM state writebacks</text>
+      <text className="figure-detail" x="674" y="242">1.19 mW idle (17.0×↓)</text>
       <rect x="34" y="324" width="852" height="72" rx="8" className="figure-band" />
-      <text className="figure-band-label" x="56" y="352">SKY130 HD · DRC / LVS CLEAN GDSII</text>
-      <text className="figure-band-value" x="56" y="378">1.01 TOPS/W · 136.5 GOPS/mm² · 0.5938 mm² · 0 bit errors across 10 LLMs/SSMs</text>
+      <text className="figure-band-label" x="56" y="352">SKY130 HD (1.80 V) · 1.80 mm² 46-PAD ESD CHIP (0.6082 mm² MACRO) · 0 DRC / 0 LVS / 0 9-CORNER HOLD</text>
+      <text className="figure-band-value" x="56" y="378">0.76–1.18 TOPS/W active · up to 2.22 TOPS/W real-model · 13 models (86M–32.5B, 0 err) · 200 MHz 0-DSP FPGA</text>
     </svg>
   )
   if (kind === 'aurora') return (

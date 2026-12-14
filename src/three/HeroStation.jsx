@@ -8,9 +8,9 @@ import { COLORS, FONT_MONO } from './constants'
 import { STATION } from './layout'
 
 const CALLOUTS = [
-  { pos: [0.1, 2.08, 0.3], anchor: [0.05, 1.05, 0.2], tag: 'PEAK EFFICIENCY', val: '1.01 TOPS/W · 0 DSPs', color: COLORS.mint, align: 'center' },
-  { pos: [-1.45, 1.38, 0.35], anchor: [-0.92, 0.68, 0.22], tag: 'PHYSICAL SIGNOFF', val: 'SKY130 · DRC/LVS CLEAN', color: COLORS.amber, align: 'center' },
-  { pos: [0.0, -2.06, 0.3], anchor: [0.0, -1.08, 0.18], tag: 'COMPUTE DENSITY', val: '136.5 GOPS/mm² · 16-PE RISC-V', color: COLORS.ice, align: 'center' },
+  { pos: [0.1, 2.08, 0.3], anchor: [0.05, 1.05, 0.2], tag: 'POST-ROUTE EFFICIENCY', val: '2.22 TOPS/W · 1.19 mW IDLE', color: COLORS.mint, align: 'center' },
+  { pos: [-1.45, 1.38, 0.35], anchor: [-0.92, 0.68, 0.22], tag: '46-PAD GDSII SIGNOFF', val: '0 DRC / LVS · 9-CORNER HOLD', color: COLORS.amber, align: 'center' },
+  { pos: [0.0, -2.06, 0.3], anchor: [0.0, -1.08, 0.18], tag: '13-MODEL GATE-LEVEL', val: '86M–32.5B · 0 BIT MISMATCHES', color: COLORS.ice, align: 'center' },
 ]
 
 export default function HeroStation() {
@@ -98,7 +98,7 @@ export default function HeroStation() {
           intensity={1.18}
           seed={1}
           label="TA-26 · NERV-V"
-          sublabel="SKY130 HD · 1.01 TOPS/W"
+          sublabel="SKY130 46-PAD · 2.22 TOPS/W"
           onHover={(v) => {
             setHovered(v)
             if (!drag.current.active) document.body.style.cursor = v ? 'grab' : ''

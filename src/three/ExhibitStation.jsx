@@ -84,7 +84,7 @@ export default function ExhibitStation({ project, onSelectFigure }) {
   if (!project) return null
 
   const seed = Number(project.index) || 1
-  const shortLabel = `SYS-${project.index} · ${project.title.split('—')[0].split(',')[0].trim().slice(0, 14).toUpperCase()}`
+  const shortLabel = `SYS-${project.index} · ${project.title.split('—')[0].split(':')[0].split(',')[0].trim().slice(0, 14).toUpperCase()}`
   const subLabel = `${project.metric} · ${project.tags[0] || 'SILICON'}`.slice(0, 24).toUpperCase()
   const figures = project.figureImages || []
 

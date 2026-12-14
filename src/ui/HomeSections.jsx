@@ -247,9 +247,12 @@ export default function HomeSections({
                 </div>
 
                 <div className="tag-strip">
-                  {currentProject.tags.map((t) => (
+                  {currentProject.tags.slice(0, 7).map((t) => (
                     <span key={t}>{t}</span>
                   ))}
+                  {currentProject.tags.length > 7 && (
+                    <span>+{currentProject.tags.length - 7} more</span>
+                  )}
                 </div>
 
                 <div className="work-controls">
